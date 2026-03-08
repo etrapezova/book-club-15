@@ -1,0 +1,302 @@
+.recent {
+  /* inherits .section */
+}
+
+.title {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  margin-bottom: var(--s1);
+  line-height: 1.15;
+}
+
+.intro {
+  color: var(--ink2);
+  margin-bottom: var(--s3);
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+/* ── Year block ── */
+
+.yearBlock {
+  margin-bottom: var(--s4);
+}
+
+/* ── Свитчер года ── */
+
+.yearSwitcher {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: var(--line) solid var(--ink);
+  margin-bottom: var(--s2);
+}
+
+.yearNum {
+  font-family: var(--font-mono);
+  font-size: var(--text-h2);
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.yearAdjBtn {
+  all: unset;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--ink2);
+  cursor: pointer;
+  transition: color var(--ease);
+  user-select: none;
+}
+
+.yearAdjBtn:hover {
+  color: var(--accent);
+}
+
+/* ── Heatmap table ── */
+
+.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: var(--s-1);
+}
+
+.heatmap {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 520px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink2);
+}
+
+.heatmap th,
+.heatmap td {
+  border: var(--line) solid var(--hair);
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+/* Убрать внешние границы */
+.heatmap th:first-child,
+.heatmap td:first-child { border-left: none; }
+
+.heatmap th:last-child,
+.heatmap td:last-child { border-right: none; }
+
+.heatmap thead tr:first-child th { border-top: none; }
+
+/* ── Заголовки колонок ── */
+
+.colRank {
+  width: 36px;
+  text-align: center;
+  vertical-align: bottom;
+  padding: 0 8px 8px;
+}
+
+.colBook {
+  min-width: 240px;
+  text-align: left;
+  padding: 0 28px 8px;
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink2);
+  vertical-align: bottom;
+}
+
+/* Участницы — одинаковая ширина */
+.colP {
+  width: 44px;
+  text-align: center;
+  vertical-align: bottom;
+  height: 88px;
+  padding: 0 4px 8px;
+}
+
+.colP span {
+  display: block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  color: var(--ink2);
+  font-weight: 400;
+}
+
+/* Рейтинг — та же ширина, визуально отделён слева */
+.colRating {
+  width: 44px;
+  text-align: center;
+  vertical-align: bottom;
+  height: 88px;
+  padding: 0 4px 8px;
+  border-left: var(--line) solid var(--hair);
+}
+
+.colRating span {
+  display: block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  margin: 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ── Строки данных ── */
+
+.rank {
+  text-align: center;
+  padding: 6px 8px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-caption);
+  color: var(--ink2);
+}
+
+.bookCell {
+  padding: 8px 28px;
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+/* Все части книги — inline, одна строка, естественный перенос */
+.bookTitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.bookSep {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--hair);
+  font-weight: 400;
+}
+
+.bookAuthor {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--ink2);
+  font-weight: 400;
+}
+
+.bookCountry {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--hair);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  /* чуть приподнять относительно baseline */
+  vertical-align: 1px;
+}
+
+/* Ячейки heatmap — одинаковая ширина 44px */
+.cell {
+  text-align: center;
+  width: 44px;
+  height: 32px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--ease);
+}
+
+.cellEmpty {
+  background-color: rgba(0, 0, 0, 0.025);
+}
+
+.cellEmptyMark {
+  color: var(--hair);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+}
+
+/* Рейтинг книги — последняя ячейка, жирный, отбивка слева */
+.ratingCell {
+  text-align: center;
+  width: 44px;
+  height: 32px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--ease);
+  border-left: var(--line) solid var(--hair);
+}
+
+/* Hover — только нецветные ячейки */
+.heatmap tbody tr:hover .rank,
+.heatmap tbody tr:hover .bookCell {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+/* ── Строка итогов (tfoot) ── */
+
+.tfootRow td {
+  border-top: var(--line) solid var(--ink2);
+}
+
+.tfootRow .bookCell {
+  padding: 8px 28px;
+}
+
+.tfootRow .bookTitle {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink2);
+  font-weight: 400;
+}
+
+/* ── Легенда ── */
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: var(--line) solid var(--hair);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink2);
+}
+
+.legendLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink2);
+  margin-right: 2px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendSwatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: var(--line) solid var(--hair);
+  flex-shrink: 0;
+}

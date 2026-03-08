@@ -1,0 +1,168 @@
+.participants {
+  /* inherits .section */
+}
+
+.title {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  margin-bottom: var(--s2);
+  line-height: 1.15;
+}
+
+/* ---- Portrait grid ---- */
+
+.profileGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--s2);
+}
+
+.profileCard {
+  background: var(--paper-2);
+  border: var(--line) solid var(--hair);
+  padding: var(--s2);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Name button (opens journal modal) ---- */
+
+.nameBtn {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--ink);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color var(--ease);
+  text-align: left;
+}
+
+.nameBtn:hover {
+  color: var(--accent);
+}
+
+.nameBtnText {
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--hair);
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--ease);
+}
+
+.nameBtn:hover .nameBtnText {
+  text-decoration-color: var(--accent);
+}
+
+.nameArrow {
+  font-size: var(--text-h3);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity var(--ease);
+  flex-shrink: 0;
+}
+
+.nameBtn:hover .nameArrow {
+  opacity: 1;
+}
+
+.namePlain {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ---- Card label (subtitle) ---- */
+
+.cardLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink2);
+  margin: var(--s-1) 0 0 0;
+}
+
+/* ---- Card description ---- */
+
+.cardDesc {
+  font-size: var(--text-small);
+  color: var(--ink);
+  line-height: 1.6;
+  margin: var(--s0) 0 0 0;
+  flex: 1;
+}
+
+/* ---- Low confidence badge ---- */
+
+.lowBadge {
+  display: inline-block;
+  margin-top: var(--s1);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink2);
+  border: var(--line) solid var(--hair);
+  padding: 3px 8px;
+}
+
+/* ---- Contrast panel ---- */
+
+.contrastPanel {
+  margin-top: var(--s3);
+  border-top: var(--line) solid var(--hair);
+  padding-top: var(--s2);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s2);
+}
+
+.contrastItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contrastRole {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink2);
+}
+
+.contrastName {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0;
+}
+
+.contrastDesc {
+  font-size: var(--text-small);
+  color: var(--ink2);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 640px) {
+  .profileGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contrastPanel {
+    grid-template-columns: 1fr 1fr;
+  }
+}

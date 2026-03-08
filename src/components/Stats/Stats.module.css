@@ -1,0 +1,212 @@
+.stats {
+  padding-bottom: var(--s3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.item {
+  padding: var(--s3) var(--s2);
+  border-right: var(--line) solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.item:first-child {
+  padding-left: 0;
+}
+
+.item:last-child {
+  border-right: none;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink2);
+}
+
+.num {
+  font-size: clamp(48px, 6vw, 88px);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.note {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--hair);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: auto;
+  white-space: nowrap;
+}
+
+/* ── Манифест (print edition) ── */
+.manifesto {
+  margin-top: var(--s4);
+}
+
+/* Running head */
+.manifestoHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: var(--s1);
+  gap: var(--s2);
+}
+
+.manifestoKicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.manifestoAccentDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-bottom: 1px;
+}
+
+.manifestoKickerText {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.manifestoFolioText {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+/* Hairline rules */
+.manifestoRule {
+  border: none;
+  border-top: var(--line) solid var(--hair);
+  margin: 0;
+}
+
+/* Body — 1 column default (mobile first) */
+.manifestoBody {
+  padding-top: var(--s2);
+  padding-bottom: 0;
+  hyphens: auto;
+}
+
+/* Paragraph — mono uppercase (typewriter) */
+.manifestoPara {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.65;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.manifestoPara + .manifestoPara {
+  margin-top: var(--s1);
+}
+
+/* Underlined key words */
+.manifestoUnderline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* Blinking cursor */
+.cursor {
+  display: inline-block;
+  color: var(--accent);
+  animation: blink 0.9s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Animated dots after manifesto */
+.manifestoDots {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-top: var(--s1);
+  margin-bottom: 0;
+}
+
+.manifestoDots span {
+  opacity: 0;
+  animation: dotPulse 1.5s ease infinite;
+}
+
+.manifestoDots span:nth-child(2) { animation-delay: 0.3s; }
+.manifestoDots span:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0; }
+  50%       { opacity: 1; }
+}
+
+/* Endmark */
+.manifestoEndmark {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink2);
+  text-align: center;
+  padding-block: var(--s1);
+  margin: 0;
+}
+
+
+/* Mobile: folio скрыть */
+@media (max-width: 640px) {
+  .manifestoFolioText {
+    display: none;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .item {
+    padding: var(--s2) var(--s1);
+    border-right: var(--line) solid var(--hair);
+    border-bottom: var(--line) solid var(--hair);
+  }
+
+  .item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .item:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+
+  .item:first-child {
+    padding-left: var(--s1);
+  }
+}

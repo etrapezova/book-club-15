@@ -1,0 +1,44 @@
+:root {
+  /* ── Colors ── */
+  --paper: #F6F4EF;
+  --ink: #111111;
+  --ink2: #4A4A4A;
+  --hair: #D6D2C8;
+  --accent: #00A3FF;
+
+  /* ── Surface shades ── */
+  --paper-2: #ECEBE6;   /* чуть темнее paper — фон bigNum-карточек */
+  --paper-3: #E2DFD8;   /* hover bigNum-карточек */
+
+  /* ── Typography ── */
+  --font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', Courier, monospace;
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+
+  /* ── Type scale ── */
+  --text-xs: 13px;
+  --text-hero: clamp(56px, 10vw, 120px);
+  --text-h2: clamp(26px, 3vw, 40px);
+  --text-h3: 22px;
+  --text-body: 17px;
+  --text-small: 15px;
+  --text-caption: 11px;
+
+  /* ── Spacing scale ── */
+  --s-1: 8px;
+  --s0: 12px;
+  --s1: 20px;
+  --s2: 32px;
+  --s3: 52px;
+  --s4: 84px;
+  --s5: 136px;
+
+  /* ── Grid ── */
+  --grid-max: 1120px;
+  --grid-gutter: clamp(var(--s1), 4vw, var(--s3));
+
+  /* ── Misc ── */
+  --line: 1px;
+  --nav-h: 52px;
+  --ease: 180ms ease;
+}

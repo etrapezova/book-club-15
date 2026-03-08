@@ -1,0 +1,376 @@
+/* ── Dialog ── */
+
+.dialog {
+  border: var(--line) solid var(--hair);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  max-width: 880px;
+  width: calc(100vw - 40px);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+/* ── Inner ── */
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* ── Header ── */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s1);
+  padding: var(--s1) var(--s2);
+  border-bottom: var(--line) solid var(--hair);
+  flex-shrink: 0;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink2);
+  margin: 0;
+}
+
+.metaNum {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink2);
+  padding: 0 2px;
+  flex-shrink: 0;
+  transition: color var(--ease);
+}
+
+.closeBtn:hover {
+  color: var(--ink);
+}
+
+/* ── Controls row 1: search + selects ── */
+
+.controls {
+  display: flex;
+  gap: 6px;
+  padding: 8px var(--s2);
+  border-bottom: var(--line) solid var(--hair);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.search {
+  flex: 1;
+  min-width: 160px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  background: var(--paper);
+  border: var(--line) solid var(--hair);
+  color: var(--ink);
+  padding: 4px 8px;
+  outline: none;
+}
+
+.search::placeholder {
+  color: var(--ink2);
+  opacity: 0.6;
+}
+
+.search:focus {
+  border-color: var(--accent);
+}
+
+.select {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  background: var(--paper);
+  border: var(--line) solid var(--hair);
+  color: var(--ink2);
+  padding: 4px 6px;
+  outline: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.select:focus {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* ── Controls row 2: pills + sort + count ── */
+
+.controls2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px var(--s2);
+  border-bottom: var(--line) solid var(--hair);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.pills {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background: none;
+  border: var(--line) solid var(--hair);
+  color: var(--ink2);
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease);
+  white-space: nowrap;
+}
+
+.pill:hover {
+  color: var(--ink);
+  border-color: var(--ink2);
+}
+
+.pillActive {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.resetBtn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background: none;
+  border: none;
+  color: var(--ink2);
+  padding: 3px 4px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  opacity: 0.6;
+  transition: opacity var(--ease);
+}
+
+.resetBtn:hover {
+  opacity: 1;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.sortGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sortLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink2);
+}
+
+.sortBtn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background: none;
+  border: var(--line) solid var(--hair);
+  color: var(--ink2);
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sortBtn:hover {
+  color: var(--ink);
+  border-color: var(--ink2);
+}
+
+.sortBtnActive {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── Scrollable list ── */
+
+.listWrap {
+  overflow-y: auto;
+  padding: var(--s-1) var(--s2) var(--s2);
+  flex: 1;
+}
+
+/* ── Year group ── */
+
+.yearGroup {
+  margin-bottom: var(--s1);
+}
+
+.yearLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  padding-bottom: 4px;
+  border-bottom: var(--line) solid var(--hair);
+}
+
+/* ── Table ── */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.row {
+  border-bottom: var(--line) solid var(--hair);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row td {
+  padding: 4px 5px;
+  vertical-align: middle;
+  font-size: 13px;
+}
+
+.cellYear {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+  width: 44px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cellTitle {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 13px;
+  width: 38%;
+}
+
+.cellAuthor {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink2);
+  width: 22%;
+}
+
+.cellMeta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink2);
+  opacity: 0.7;
+  width: 20%;
+}
+
+.cellRating {
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 4px;
+}
+
+.personal {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.cellGroup {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Empty state ── */
+
+.empty {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink2);
+  opacity: 0.6;
+  text-align: center;
+  padding: var(--s2) 0;
+  margin: 0;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 600px) {
+  .cellAuthor,
+  .cellMeta {
+    display: none;
+  }
+
+  .cellTitle {
+    width: 55%;
+  }
+}

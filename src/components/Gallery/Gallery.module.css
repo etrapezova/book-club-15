@@ -1,0 +1,159 @@
+.gallery {
+  padding-bottom: var(--s5);
+  border-top: var(--line) solid var(--hair);
+}
+
+.title {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  margin-bottom: var(--s2);
+  line-height: 1.15;
+}
+
+/* ---- Year + counter ---- */
+
+.yearRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+.year {
+  font-family: var(--font-mono);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.counter {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink2);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ---- Viewer ---- */
+
+.viewer {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: var(--s2);
+}
+
+.frame {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.photo {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Page-turn animation — subtle horizontal slide */
+
+.next {
+  animation: slideInRight 0.32s ease-out;
+}
+
+.prev {
+  animation: slideInLeft 0.32s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(5%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-5%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ---- Nav buttons ---- */
+
+.navBtn {
+  flex-shrink: 0;
+  width: 52px;
+  background: none;
+  border: none;
+  color: var(--ink2);
+  font-family: var(--font-mono);
+  font-size: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--ease);
+}
+
+.navBtn:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.navBtn:disabled {
+  opacity: 0.15;
+  cursor: default;
+}
+
+/* ---- Timeline dots ---- */
+
+.timeline {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: var(--s1);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--hair);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background var(--ease);
+}
+
+.dot:hover:not(.dotActive) {
+  background: var(--ink2);
+}
+
+.dotActive {
+  background: var(--accent);
+  width: 20px;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 600px) {
+  .navBtn {
+    width: 36px;
+    font-size: 16px;
+  }
+}

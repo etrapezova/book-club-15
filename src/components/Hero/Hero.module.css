@@ -1,0 +1,114 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--nav-h);
+  border-bottom: var(--line) solid var(--hair);
+  position: relative;
+}
+
+.inner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: var(--s4);
+}
+
+/* ── Left column ── */
+.left {
+  display: flex;
+  flex-direction: column;
+}
+
+.greeting {
+  font-family: var(--font-mono);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: var(--s1);
+  line-height: 1;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink2);
+  margin-bottom: var(--s1);
+}
+
+.year {
+  font-size: var(--text-hero);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+  color: var(--ink);
+  margin-bottom: var(--s2);
+}
+
+.dash {
+  color: var(--accent);
+}
+
+.sub {
+  font-size: clamp(22px, 2.8vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: var(--s2);
+}
+
+.divider {
+  width: 40px;
+  height: var(--line);
+  background: var(--hair);
+  margin-bottom: var(--s2);
+}
+
+.epigraph {
+  margin: 0;
+  padding-left: var(--s2);
+  border-left: var(--line) solid var(--hair);
+  max-width: 360px;
+}
+
+.epigraph blockquote {
+  margin: 0 0 4px;
+  font-style: italic;
+  font-size: var(--text-body);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.epigraph figcaption {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink2);
+}
+
+/* ── Bottom scroll hint ── */
+.bottom {
+  padding: var(--s2) 0;
+  padding-inline: var(--grid-gutter);
+  display: flex;
+  align-items: center;
+}
+
+.scrollHint {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--hair);
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .inner {
+    padding-block: var(--s3);
+  }
+}
